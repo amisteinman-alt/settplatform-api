@@ -25,6 +25,14 @@ jobs:
           mkdir -p public/assets public/games
           cd public
           awk '{print $2}' ../public-files.sha256 | xargs -P 8 -I FILE curl -fsSL --retry 3 -o FILE https://settplatform-api.vercel.app/FILE
+          # The preview CDN can append its own feedback widget after the HTML.
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+          widget = rb'<script async data-explicit-opt-in="true" data-deployment-id="dpl_[A-Za-z0-9]+" src="https://vercel[.]live/_next-live/feedback/feedback[.]js"></script>\s*\Z'
+          for page in Path('.').rglob('*.html'):
+              page.write_bytes(re.sub(widget, b'', page.read_bytes()))
+          PYTHON
           sha256sum --check ../public-files.sha256
       - uses: actions/upload-pages-artifact@v3
         with:
