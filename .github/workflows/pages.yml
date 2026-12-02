@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
           mkdir -p public/assets public/games
           cd public
-          awk '{print $2}' ../public-files.sha256 | xargs -P 8 -I FILE curl -fsS --retry 3 -o FILE https://settplatform-api.vercel.app/FILE
+          awk '{print $2}' ../public-files.sha256 | xargs -P 8 -I FILE curl -fsSL --retry 3 -o FILE https://settplatform-api.vercel.app/FILE
           sha256sum --check ../public-files.sha256
       - uses: actions/upload-pages-artifact@v3
         with:
