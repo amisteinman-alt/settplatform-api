@@ -1,0 +1,34 @@
+name: Publish demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify the published demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/assets public/games
+          cd public
+          awk '{print $2}' ../public-files.sha256 | xargs -P 8 -I FILE curl -fsS --retry 3 -o FILE https://settplatform-api.vercel.app/FILE
+          sha256sum --check ../public-files.sha256
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4
