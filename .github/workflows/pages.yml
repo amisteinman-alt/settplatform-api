@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
           mkdir -p public/assets public/games
           cd public
-          awk '{print $2}' ../public-files.sha256 | xargs -P 8 -I FILE curl -fsSL --retry 3 -o FILE https://settplatform-api.vercel.app/FILE
+          awk '{print $2}' ../public-files.sha256 | xargs -P 8 -I FILE curl -fsSL --retry 3 -o FILE https://sett-creative-showcase-8bmvjxjz8-ami-s-projects6.vercel.app/FILE
           # The preview CDN can append its own feedback widget after the HTML.
           python3 - <<'PYTHON'
           from pathlib import Path
