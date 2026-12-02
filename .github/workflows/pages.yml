@@ -34,6 +34,7 @@ jobs:
               page.write_bytes(re.sub(widget, b'', page.read_bytes()))
           PYTHON
           sha256sum --check ../public-files.sha256
+          cp ../entry.html index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
